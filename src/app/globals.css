@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fdfbf7;
+  --cream-deep: #f5efe6;
+  --brown: #3e2723;
+  --brown-soft: #5d4037;
+  --wood: #8d6e63;
+  --wood-light: #a1887f;
+  --wood-pale: #d7ccc8;
+  --butter: #e8d5b7;
+  --gold: #c4a574;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-cream-deep: var(--cream-deep);
+  --color-brown: var(--brown);
+  --color-brown-soft: var(--brown-soft);
+  --color-wood: var(--wood);
+  --color-wood-light: var(--wood-light);
+  --color-wood-pale: var(--wood-pale);
+  --color-butter: var(--butter);
+  --color-gold: var(--gold);
+  --font-display: var(--font-cormorant);
+  --font-script: var(--font-great-vibes);
+  --font-body: var(--font-lora);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+::selection {
+  background: var(--butter);
+  color: var(--brown);
+}
+
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-great-vibes), cursive;
+}
+
+.font-body {
+  font-family: var(--font-lora), Georgia, serif;
+}
+
+.grain-overlay {
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(196, 165, 116, 0.12), transparent 50%),
+    radial-gradient(ellipse at 80% 60%, rgba(141, 110, 99, 0.08), transparent 45%),
+    linear-gradient(180deg, #fdfbf7 0%, #f7f1e8 100%);
+}
+
+.card-hover {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(62, 39, 35, 0.12);
+}
+
+.fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-soft {
+  animation: floatSoft 5s ease-in-out infinite;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.55s ease both;
+}
